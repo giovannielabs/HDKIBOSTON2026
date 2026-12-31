@@ -766,9 +766,30 @@
             .nav__link { font-size: 0.55rem; }
             .hero__content { padding: var(--space-md) var(--space-xs) var(--space-sm); }
         }
+    
+        /* ACCESSIBILITY (WCAG 2.2 AA): readable gold and grey text, focus, skip link, reduced motion */
+        .instructors, .section-split__content, .activity-card, .bg-cream, .bg-cream-dark, .on-light { --color-gold: #7a5a1e; }
+        .bg-dark, .bg-dark .section-split__content, .bg-dark .activity-card, .dining-interlude__content { --color-gold: #c4a265; }
+        .day-divider__theme, .closing__subtitle, .dining-interlude__desc, .dining-interlude__address,
+        .bg-dark .activity-card__meta, .footer__brand, .footer__info { color: rgba(248, 245, 240, 0.72); }
+        .hero__scroll { color: rgba(248, 245, 240, 0.8); }
+        .hero__scroll svg { opacity: 1; }
+        :focus-visible { outline: 3px solid #0061c2; outline-offset: 3px; box-shadow: 0 0 0 3px #ffffff; }
+        .skip-link { position: fixed; left: 12px; top: -80px; z-index: 2000; padding: 12px 18px; border-radius: 6px; background: #ffffff; color: #0c1a2e; font-weight: 600; }
+        .skip-link:focus { top: 12px; }
+        main:focus { outline: none; box-shadow: none; }
+        section[id], header[id] { scroll-margin-top: var(--nav-height); }
+        .back-to-top:not(.visible) { visibility: hidden; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+            .hero__bg, .section-hero__img { background-attachment: scroll; }
+        }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <!-- ==========================================
          NAVIGATION
@@ -789,6 +810,7 @@
     <!-- ==========================================
          HERO
          ========================================== -->
+    <main id="main" tabindex="-1">
     <section class="hero" id="hero">
         <div class="hero__bg" role="img" aria-label="Boston skyline at dusk"></div>
         <div class="hero__overlay"></div>
@@ -993,8 +1015,8 @@
         <div class="section-split__content" style="text-align: center; justify-content: center; align-items: center;">
             <span class="label reveal" style="color: var(--color-gold);">9:30 PM</span>
             <h3 class="heading-md reveal reveal-delay-1" style="color: var(--color-text-light); margin-top: var(--space-xs);">Return to Hotel</h3>
-            <p class="reveal reveal-delay-2" style="color: rgba(248,245,240,0.5); font-style: italic; margin-top: var(--space-xs);">Rest up. A full day ahead tomorrow.</p>
-            <a href="https://maps.google.com/?q=23+Cummings+St,+Somerville,+MA+02145" target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-3" style="color: rgba(248,245,240,0.4); font-size: 0.85rem; text-decoration: underline; margin-top: var(--space-xs); display: inline-block;">23 Cummings St, Somerville, MA 02145</a>
+            <p class="reveal reveal-delay-2" style="color: rgba(248,245,240,0.72); font-style: italic; margin-top: var(--space-xs);">Rest up. A full day ahead tomorrow.</p>
+            <a href="https://maps.google.com/?q=23+Cummings+St,+Somerville,+MA+02145" target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-3" style="color: rgba(248,245,240,0.72); font-size: 0.85rem; text-decoration: underline; margin-top: var(--space-xs); display: inline-block;">23 Cummings St, Somerville, MA 02145</a>
         </div>
         <div class="section-split__image">
             <img src="images/la-quinta-hotel-2.jpg" alt="La Quinta Inn — exterior" loading="lazy">
@@ -1082,7 +1104,7 @@
         </div>
     </div>
 
-    <section style="background: var(--color-cream); padding: var(--space-md) var(--space-md); text-align: center;">
+    <section style="--color-gold: #7a5a1e; background: var(--color-cream); padding: var(--space-md) var(--space-md); text-align: center;">
         <div class="reveal" style="display: flex; align-items: flex-start; justify-content: center; gap: 0.5rem; font-size: 1rem; color: var(--color-text); max-width: 500px; margin: 0 auto;">
             <svg viewBox="0 0 24 24" style="width: 18px; min-width: 18px; height: 18px; fill: var(--color-gold); flex-shrink: 0; margin-top: 3px;"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
             <span><strong style="color: var(--color-gold);">2:00 PM</strong> · Meeting Point to go to Wellesley College Campus</span>
@@ -1169,8 +1191,8 @@
         <div class="section-split__content" style="text-align: center; justify-content: center; align-items: center;">
             <span class="label reveal" style="color: var(--color-gold);">9:00 PM</span>
             <h3 class="heading-md reveal reveal-delay-1" style="color: var(--color-text-light); margin-top: var(--space-xs);">Return to Hotel</h3>
-            <p class="reveal reveal-delay-2" style="color: rgba(248,245,240,0.5); font-style: italic; margin-top: var(--space-xs);">Final day tomorrow. Black Belt test at MIT.</p>
-            <a href="https://maps.google.com/?q=23+Cummings+St,+Somerville,+MA+02145" target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-3" style="color: rgba(248,245,240,0.4); font-size: 0.85rem; text-decoration: underline; margin-top: var(--space-xs); display: inline-block;">23 Cummings St, Somerville, MA 02145</a>
+            <p class="reveal reveal-delay-2" style="color: rgba(248,245,240,0.72); font-style: italic; margin-top: var(--space-xs);">Final day tomorrow. Black Belt test at MIT.</p>
+            <a href="https://maps.google.com/?q=23+Cummings+St,+Somerville,+MA+02145" target="_blank" rel="noopener noreferrer" class="reveal reveal-delay-3" style="color: rgba(248,245,240,0.72); font-size: 0.85rem; text-decoration: underline; margin-top: var(--space-xs); display: inline-block;">23 Cummings St, Somerville, MA 02145</a>
         </div>
         <div class="section-split__image">
             <img src="images/la-quinta-hotel-3.jpg" alt="La Quinta Inn — room" loading="lazy">
@@ -1317,10 +1339,12 @@
     <!-- ==========================================
          FOOTER
          ========================================== -->
+    </main>
+
     <footer class="footer">
         <p class="footer__brand">HDKI · Boston Seminar 2026</p>
         <p class="footer__info">April 10 – 12, 2026 · Cambridge &amp; Boston, Massachusetts</p>
-        <p class="footer__info" style="margin-top: 1rem; opacity: 0.6;">Built by <a href="https://www.linkedin.com/in/emile-giovannie-zounon/" target="_blank" rel="noopener" style="color: var(--color-gold); text-decoration: none; border-bottom: 1px solid rgba(196,162,101,0.3);">Emile Giovannie Zounon</a></p>
+        <p class="footer__info" style="margin-top: 1rem;">Built by <a href="https://www.linkedin.com/in/emile-giovannie-zounon/" target="_blank" rel="noopener" style="color: var(--color-gold); text-decoration: none; border-bottom: 1px solid rgba(196,162,101,0.3);">Emile Giovannie Zounon</a></p>
     </footer>
 
     <!-- ==========================================
@@ -1389,7 +1413,7 @@
                 if (scrollY > window.innerHeight) { backToTop.classList.add('visible'); }
                 else { backToTop.classList.remove('visible'); }
             }
-            backToTop.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+            backToTop.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 
             /* Throttled scroll handler */
             var ticking = false;
